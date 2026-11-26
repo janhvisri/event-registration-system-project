@@ -1,23 +1,26 @@
-import { CalendarCheck } from 'lucide-react';
+import { Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import LoginPage from './pages/LoginPage';
+import DashboardPage from './pages/DashboardPage';
+import EventsPage from './pages/EventsPage';
+import EventDetailPage from './pages/EventDetailPage';
+import MySessionsPage from './pages/MySessionsPage';
+import RegistrationsPage from './pages/RegistrationsPage';
+import AlertsPage from './pages/AlertsPage';
 
 export default function App() {
   return (
-    <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-      <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-8 max-w-md w-full text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-          <CalendarCheck className="h-6 w-6" />
-        </div>
-        <h1 className="text-2xl font-semibold text-slate-900">
-          Event Registration
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Frontend setup is ready. Start building in{' '}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">
-            src/App.jsx
-          </code>
-          .
-        </p>
-      </div>
-    </main>
+    <div className="min-h-screen bg-slate-50">
+      <Navbar />
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/events/:id" element={<EventDetailPage />} />
+        <Route path="/my-sessions" element={<MySessionsPage />} />
+        <Route path="/registrations" element={<RegistrationsPage />} />
+        <Route path="/alerts" element={<AlertsPage />} />
+      </Routes>
+    </div>
   );
 }
