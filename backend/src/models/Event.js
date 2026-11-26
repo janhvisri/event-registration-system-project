@@ -2,9 +2,49 @@ const mongoose = require('mongoose');
 
 const eventSchema = new mongoose.Schema(
   {
-    // Define Event fields (name, description, startDate, endDate, venue, archived, etc.)
+    name: {
+      type: String,
+      required: [true, 'Event name is required'],
+      trim: true,
+    },
+    description: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    startDate: {
+      type: Date,
+      required: [true, 'Start date is required'],
+    },
+    endDate: {
+      type: Date,
+      required: [true, 'End date is required'],
+      validate: {
+        validator: function (value) {
+          return !this.startDate || value >= this.startDate;
+        },
+        message: 'End date must be on or after start date',
+      },
+    },
+    venue: {
+      type: String,
+      required: [true, 'Venue is required'],
+      trim: true,
+    },
+    isArchived: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+  }
 );
 
-module.exports = mongoose.models.Event || mongoose.model('Event', eventSchema);
+module.exports = mongoose.model('Event', eventSchema);

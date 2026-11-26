@@ -2,11 +2,69 @@ const mongoose = require('mongoose');
 
 const registrationLogSchema = new mongoose.Schema(
   {
-    // Define append-only audit history fields (registrationId, action, fromStatus, toStatus, actorId, note, etc.)
+    registrationId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Registration',
+      required: true,
+      index: true,
+    },
+    sessionId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Session',
+      required: true,
+      index: true,
+    },
+    eventId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Event',
+      required: true,
+      index: true,
+    },
+    action: {
+      type: String,
+      enum: [
+        'created_hold',
+        'confirmed',
+        'checked_in',
+        'cancelled',
+        'expired',
+        'imported',
+      ],
+      required: true,
+      index: true,
+    },
+    fromStatus: {
+      type: String,
+      enum: [null, 'reserved', 'confirmed', 'checked_in', 'cancelled', 'expired'],
+      default: null,
+    },
+    toStatus: {
+      type: String,
+      enum: ['reserved', 'confirmed', 'checked_in', 'cancelled', 'expired'],
+      required: true,
+    },
+    actorId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
+    actorRole: {
+      type: String,
+      enum: ['organizer', 'staff', 'system', 'guest'],
+      default: 'system',
+    },
+    note: {
+      type: String,
+      trim: true,
+      default: '',
+    },
   },
-  { timestamps: true }
+  {
+    timestamps: { createdAt: true, updatedAt: false },
+  }
 );
 
-module.exports =
-  mongoose.models.RegistrationLog ||
-  mongoose.model('RegistrationLog', registrationLogSchema);
+registrationLogSchema.index({ registrationId: 1, createdAt: 1 });
+registrationLogSchema.index({ action: 1, createdAt: -1 });
+
+module.exports = mongoose.model('RegistrationLog', registrationLogSchema);
