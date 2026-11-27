@@ -407,7 +407,7 @@ async function seed() {
   await CapacityAlert.create({
     sessionId: sessionFull._id,
     eventId: techSummit._id,
-    thresholdPct: 90,
+    thresholdPct: 100,
     utilizationPct: 100,
     activeSeatsAtTrigger: 3,
     capacityAtTrigger: 3,

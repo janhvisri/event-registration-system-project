@@ -37,10 +37,14 @@ const capacityAlertSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['active', 'dismissed'],
+      enum: ['active', 'dismissed', 'resolved'],
       default: 'active',
       required: true,
       index: true,
+    },
+    rearmed: {
+      type: Boolean,
+      default: false,
     },
     dismissedBy: {
       type: mongoose.Schema.Types.ObjectId,

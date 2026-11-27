@@ -21,27 +21,25 @@ function errorHandler(err, req, res, next) {
   if (err.name === 'ValidationError') {
     statusCode = 400;
     message = Object.values(err.errors)
-      .map((e) => e.message)
+      .map((val) => val.message)
       .join(', ');
   } else if (err.name === 'CastError') {
     statusCode = 400;
     message = `Invalid ${err.path}: ${err.value}`;
   } else if (err.code === 11000) {
     statusCode = 409;
-    const fields = Object.keys(err.keyPattern || {});
-    message = fields.length
-      ? `Duplicate value for ${fields.join(', ')}`
-      : 'Duplicate resource';
+    const fields = Object.keys(err.keyPattern || {}).join(', ');
+    message = fields ? `Duplicate value for ${fields}` : 'Duplicate record';
   } else if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
     statusCode = 401;
     message = 'Invalid or expired token';
   }
 
   if (statusCode >= 500) {
-    console.error(err);
+    console.error('Unhandled error:', err);
   }
 
-  res.status(statusCode).json({
+  return res.status(statusCode).json({
     error: message,
   });
 }

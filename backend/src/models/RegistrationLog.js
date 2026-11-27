@@ -29,6 +29,7 @@ const registrationLogSchema = new mongoose.Schema(
         'cancelled',
         'expired',
         'imported',
+        'note',
       ],
       required: true,
       index: true,
@@ -66,5 +67,15 @@ const registrationLogSchema = new mongoose.Schema(
 
 registrationLogSchema.index({ registrationId: 1, createdAt: 1 });
 registrationLogSchema.index({ action: 1, createdAt: -1 });
+
+function blockLogMutation() {
+  throw new Error('RegistrationLog entries are append-only and cannot be modified or deleted');
+}
+
+registrationLogSchema.pre('updateOne', blockLogMutation);
+registrationLogSchema.pre('updateMany', blockLogMutation);
+registrationLogSchema.pre('findOneAndUpdate', blockLogMutation);
+registrationLogSchema.pre('replaceOne', blockLogMutation);
+registrationLogSchema.pre('findOneAndDelete', blockLogMutation);
 
 module.exports = mongoose.model('RegistrationLog', registrationLogSchema);
